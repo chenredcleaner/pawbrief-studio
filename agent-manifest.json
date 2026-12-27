@@ -1,0 +1,77 @@
+{
+  "brand": "PawBrief Studio Assistant",
+  "networks": [
+    {
+      "name": "pawbrief",
+      "front_man": "pawbrief_assistant",
+      "hocon": "./pawbrief.network.json",
+      "description": "Build an AI pet portrait or talking-video brief, compare packages and confirm a demo request.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "My cat Tuantuan wants a New Year talking video. What package fits?",
+        "Set the brief to a birthday story video in 2 days and quote it.",
+        "Submit my demo request. My name is Hongjie Chen.",
+        "Can you guarantee my video will go viral?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pawbrief",
+    "front_man": "pawbrief_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7c3aed"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pawbrief",
+        "front_man": "pawbrief_assistant",
+        "aliases": [
+          "pawbrief",
+          "pawbrief_assistant"
+        ],
+        "url": "pawbrief"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_studio_state",
+      "set_brief",
+      "submit_demo_request"
+    ]
+  }
+}

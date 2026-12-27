@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pawbrief",
+      "front_man": "pawbrief_assistant",
+      "aliases": [
+        "pawbrief",
+        "pawbrief_assistant"
+      ],
+      "url": "pawbrief"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
